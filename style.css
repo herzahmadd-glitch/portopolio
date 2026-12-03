@@ -1,0 +1,82 @@
+body{margin:0}img{max-width:100%}
+/* layout: hero poster kuning (nama raksasa di belakang foto potong), pita jalan, lalu bagian berwarna. satu tema */
+:root{--sun:#ffc928;--blue:#0b45b5;--ink:#0d1330;--paper:#f4f6ff;--muted:#4b5273}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font:16px/1.6 "Instrument Sans",system-ui,sans-serif}
+.wrap{max-width:1080px;margin:auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+a{color:inherit;text-underline-offset:4px}
+a:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.top{background:var(--sun);overflow:hidden}
+nav{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;padding-block:20px;font-weight:600}
+nav div{display:flex;gap:20px}
+nav a{text-decoration:none}nav a:hover{text-decoration:underline}
+.hero{position:relative;height:clamp(560px,100vw,760px)}
+h1{margin:0;text-align:center;font:800 clamp(6rem,29vw,20rem)/.85 "Bricolage Grotesque",sans-serif;letter-spacing:-.05em;color:var(--blue);padding-top:24px;animation:turun .8s ease-out}
+.orang{position:absolute;bottom:0;left:0;right:0;margin:auto;height:92%;max-width:100%;object-fit:cover;object-position:top;filter:drop-shadow(14px 8px 0 var(--ink));animation:naik .9s cubic-bezier(.2,.9,.3,1.2)}
+.tag{position:absolute;background:var(--paper);border:3px solid var(--ink);box-shadow:6px 6px 0 var(--ink);padding:10px 16px;font:800 1.15rem/1.25 "Bricolage Grotesque",sans-serif}
+.nama{left:0;bottom:130px;transform:rotate(-4deg)}
+.cta{right:0;bottom:60px;transform:rotate(3deg);background:var(--blue);color:var(--paper);text-decoration:none;transition:transform .2s}
+.cta:hover{transform:rotate(-2deg) scale(1.07)}
+.pita{background:var(--ink);color:var(--sun);overflow:hidden;white-space:nowrap;padding-block:14px;font:800 1.5rem "Bricolage Grotesque",sans-serif}
+.pita div{display:inline-block;animation:jalan 18s linear infinite}
+section{padding-block:72px 0}
+h2{font:800 clamp(2.6rem,8vw,5rem)/1 "Bricolage Grotesque",sans-serif;letter-spacing:-.03em;margin:0 0 24px;color:var(--blue)}
+p{margin:0;max-width:62ch}
+.besar{font-size:clamp(1.2rem,3vw,1.7rem);color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.slot{min-width:0;border:3px solid var(--ink);box-shadow:8px 8px 0 var(--ink);padding:24px;min-height:230px;display:flex;flex-direction:column;justify-content:flex-end;background:var(--sun);transition:transform .2s,box-shadow .2s}
+.slot:nth-child(2){background:var(--blue);color:var(--paper)}
+.slot:nth-child(3){background:var(--paper)}
+.slot:hover{transform:translate(-4px,-4px) rotate(-1deg);box-shadow:14px 14px 0 var(--ink)}
+.slot b{font:800 1.5rem/1.2 "Bricolage Grotesque",sans-serif;margin-bottom:6px}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:24px}.duo>*{min-width:0}
+footer{background:var(--blue);color:var(--paper);margin-top:88px;padding-block:64px}
+footer h2{color:var(--sun)}
+footer a,footer span{display:block;font:800 clamp(1.7rem,6vw,3.6rem)/1.4 "Bricolage Grotesque",sans-serif;overflow-wrap:anywhere}
+@keyframes jalan{to{transform:translateX(-50%)}}
+@keyframes naik{from{transform:translateY(60px)}}
+@keyframes turun{from{transform:translateY(-30px)}}
+@media(max-width:720px){.grid,.duo{grid-template-columns:1fr}.hero{height:640px}h1{padding-top:40px}.orang{height:82%;filter:drop-shadow(8px 5px 0 var(--ink))}.tag{font-size:.9rem}.nama{bottom:96px}.cta{bottom:24px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+/* palet malam: indigo gelap, ungu, pink, cyan */
+:root{--sun:#5ee7ff;--blue:#6a3df0;--ink:#f3efff;--paper:#0e0a24;--muted:#bdb4e6;--pink:#ff5fb7;color-scheme:dark}
+.top{background:radial-gradient(circle at 50% 55%,#ff5fb7 0,#6a3df0 36%,#0e0a24 78%)}
+h1{color:transparent;background:linear-gradient(180deg,#fff 15%,#5ee7ff 90%);-webkit-background-clip:text;background-clip:text}
+.orang{filter:drop-shadow(0 0 22px rgba(94,231,255,.65))}
+.pita{background:linear-gradient(90deg,#5ee7ff,#ff5fb7);color:#0e0a24}
+h2{color:var(--sun)}
+.tag{background:#0e0a24;border:2px solid var(--sun);box-shadow:6px 6px 0 var(--pink)}
+.cta{background:var(--pink);color:#0e0a24;border-color:#0e0a24;box-shadow:6px 6px 0 var(--sun)}
+.slot,.slot:nth-child(3){background:#1b1442;border:2px solid var(--sun);box-shadow:8px 8px 0 var(--sun);color:var(--ink)}
+.slot:nth-child(2){background:#1b1442;color:var(--ink);border-color:var(--pink);box-shadow:8px 8px 0 var(--pink)}
+.slot:nth-child(3){border-color:#9d7bff;box-shadow:8px 8px 0 #9d7bff}
+.slot:hover{box-shadow:0 0 34px rgba(255,95,183,.7)}
+footer{background:linear-gradient(135deg,#6a3df0,#2a1670);color:#fff}
+@media(max-width:720px){.orang{filter:drop-shadow(0 0 14px rgba(94,231,255,.65))}}
+/* gambar project di kartu karya */
+.slot .thumb{width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:top;display:block;margin-bottom:16px;border:2px solid var(--sun)}
+.slot:nth-child(2) .thumb{border-color:var(--pink)}
+/* kontak diperkecil */
+footer{padding-block:40px;margin-top:64px}
+footer h2{font-size:clamp(1.6rem,5vw,2.2rem);margin-bottom:12px}
+footer a,footer span{font-size:clamp(1rem,3.5vw,1.4rem);line-height:1.6}
+/* navbar: bar gelap selebar layar + garis cyan di bawah */
+nav{position:relative;z-index:0;padding-block:16px}
+nav::before{content:"";position:absolute;inset:0 -100vmax;z-index:-1;background:rgba(14,10,36,.92);border-bottom:2px solid var(--sun)}
+/* hero: foto di kiri, Tentang di sisi kanan */
+.hero{height:clamp(600px,100vw,820px)}
+h1{text-align:left}
+.orang{left:4%;right:auto;margin:0}
+.tentang-card{position:absolute;left:34%;right:0;top:calc(clamp(96px,29vw,320px)*.85 + 48px);background:rgba(14,10,36,.88);border:2px solid var(--sun);box-shadow:6px 6px 0 var(--pink);padding:22px 26px;scroll-margin-top:16px}
+.tentang-card h2{font-size:clamp(1.6rem,4vw,2.4rem);margin:0 0 10px}
+.tentang-card .besar{font-size:clamp(.98rem,1.6vw,1.12rem);line-height:1.65;max-width:none}
+.nama{left:34%;bottom:50px}
+.cta{bottom:50px}
+@media(max-width:720px){
+.hero{height:auto;display:flex;flex-direction:column;align-items:flex-start;padding-bottom:36px}
+h1{padding-top:40px;align-self:stretch}
+.orang{position:static;height:380px;width:auto;align-self:center;margin-top:-30px}
+.tentang-card{position:static;margin-top:20px;width:100%}
+.tag{position:static;display:inline-block;margin-top:20px}
+}
